@@ -24,7 +24,6 @@ bool DUTMotionPlugin::initialize(const QStringList &arguments, QString *errorMes
 
     //DUTMotionWrapper *wrapper = new DUTMotionWrapper(this);
     //RecipeWrapperRegistry::Instance()->regist("DUTMotion", wrapper);
-    SpecbosWidgets* specbosWidget = new SpecbosWidgets("Specbos Control");
     SpecbosMotionWidget* specbosMotionWidget = new SpecbosMotionWidget("Specbos Motion");
 
     return true;

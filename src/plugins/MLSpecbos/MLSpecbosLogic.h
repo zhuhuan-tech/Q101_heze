@@ -4,12 +4,12 @@
 #include <vector>
 
 #include "MLSpecbosCommon.h"
-#include "dutmotioncontrol_global.h"
+#include "mlspecbos_global.h"
 
 namespace ML {
     namespace MLSpecbos {
         class MLSpecbosConfigManage;
-        class DUTMOTIONCONTROL_EXPORT MLSpecbosLogic {
+        class MLSPECBOS_EXPORT MLSpecbosLogic {
         public:
 
             static MLSpecbosLogic* getInstance();

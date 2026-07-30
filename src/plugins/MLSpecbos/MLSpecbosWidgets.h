@@ -3,19 +3,19 @@
 #include <QWidget>
 #include "Result.h"
 #include "itoolbox.h"
-#include "ui_SpecbosWidgets.h"
+#include "ui_MLSpecbosWidgets.h"
 #include "MLSpecbosLogic.h"
 #include <QFutureWatcher>
 #include <QObject>
 #include <QTimer>
 
-class SpecbosWidgets : public Core::IToolBox
+class MLSpecbosWidgets : public Core::IToolBox
 {
 	Q_OBJECT
 
 public:
-	SpecbosWidgets(QString toolboxName = "", QWidget* parent = nullptr);
-	~SpecbosWidgets();
+	MLSpecbosWidgets(QString toolboxName = "", QWidget* parent = nullptr);
+	~MLSpecbosWidgets();
 
 private:
 	void init();
@@ -28,9 +28,8 @@ private slots:
 	void on_btnCalibrate_clicked();
 
 private:
-	Ui::SpecbosWidgetsClass ui;
+	Ui::MLSpecbosWidgetsClass ui;
 	bool isOpen;
-	//std::unique_ptr<ML::MLSpecbos::MLSpecbosLogic> mlspecbos;
 	ML::MLSpecbos::MeasurementConfig m_measurementConfig;
 	ML::MLSpecbos::MeasurementResults* m_measurementResults;
 	ML::MLSpecbos::CalibrationInfo* m_CalibrationInfo;

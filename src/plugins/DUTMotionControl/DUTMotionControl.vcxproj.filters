@@ -29,21 +29,6 @@
     <ClInclude Include="DUTMotionConfig.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="ini.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="MLSpecbosCommon.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="MLSpecbosConfigManage.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="MLSpecbosLogic.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="resource.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="DUTMotionWidget.cpp">
@@ -56,18 +41,6 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="ImageShowLabel.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="ini.c">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="MLSpecbosConfigManage.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="MLSpecbosLogic.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="SpecbosWidgets.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="SpecbosMotionWidget.cpp">
@@ -87,18 +60,12 @@
     <QtMoc Include="ImageShowLabel.h">
       <Filter>Header Files</Filter>
     </QtMoc>
-    <QtMoc Include="SpecbosWidgets.h">
-      <Filter>Header Files</Filter>
-    </QtMoc>
     <QtMoc Include="SpecbosMotionWidget.h">
       <Filter>Header Files</Filter>
     </QtMoc>
   </ItemGroup>
   <ItemGroup>
     <QtUic Include="DUTMotionWidget.ui">
-      <Filter>Form Files</Filter>
-    </QtUic>
-    <QtUic Include="SpecbosWidgets.ui">
       <Filter>Form Files</Filter>
     </QtUic>
     <QtUic Include="SpecbosMotionWidget.ui">

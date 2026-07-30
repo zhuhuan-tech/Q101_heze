@@ -1,24 +1,24 @@
-#include "SpecbosWidgets.h"
+#include "MLSpecbosWidgets.h"
 #include "loggingwrapper.h"
 #include "MLSpecbosCommon.h"
 #include <QtConcurrent>
 #include <QMessageBox>
 
 using namespace ML::MLSpecbos;
-SpecbosWidgets::SpecbosWidgets(QString toolBoxName, QWidget* parent) : IToolBox(toolBoxName, parent)
+MLSpecbosWidgets::MLSpecbosWidgets(QString toolBoxName, QWidget* parent) : IToolBox(toolBoxName, parent)
 {
 	ui.setupUi(this);
 	init();
 }
 
-void SpecbosWidgets::init()
+void MLSpecbosWidgets::init()
 {
 	ui.label_status->setText("Not connected.");
 	isOpen = false;
 	//mlspecbos = std::make_unique<ML::MLSpecbos::MLSpecbosLogic>();
 }
 
-void SpecbosWidgets::loadDeviceType()
+void MLSpecbosWidgets::loadDeviceType()
 {
 	int device_type;
 	if ("specbos2501" == ui.deviceType->currentText())
@@ -32,7 +32,7 @@ void SpecbosWidgets::loadDeviceType()
 	MLSpecbosLogic::getInstance()->SetDeviceType(DeviceType(device_type));
 }
 
-void SpecbosWidgets::loadCalibrationFile()
+void MLSpecbosWidgets::loadCalibrationFile()
 {
 	MLSpecbosLogic::getInstance()->LoadCalibrationFile();
 	for (int num = 0; num < MAX_CALIBRATION_FILE_NUM; num++)
@@ -43,7 +43,7 @@ void SpecbosWidgets::loadCalibrationFile()
 
 }
 
-void SpecbosWidgets::on_btn_connect_clicked()
+void MLSpecbosWidgets::on_btn_connect_clicked()
 {
 	if (!isOpen)
 	{
@@ -64,7 +64,7 @@ void SpecbosWidgets::on_btn_connect_clicked()
 	}
 }
 
-void SpecbosWidgets::on_btn_disconnect_clicked()
+void MLSpecbosWidgets::on_btn_disconnect_clicked()
 {
 	if (isOpen)
 	{
@@ -81,7 +81,7 @@ void SpecbosWidgets::on_btn_disconnect_clicked()
 	}
 }
 
-void SpecbosWidgets::on_btnCalibrate_clicked()
+void MLSpecbosWidgets::on_btnCalibrate_clicked()
 {
 	if (!isOpen)
 	{
@@ -115,7 +115,7 @@ void SpecbosWidgets::on_btnCalibrate_clicked()
 	{
 		return;
 	}
-	
+
 	MLSpecbosLogic::getInstance()->TakeMeasurement();
 
 	m_measurementResults = MLSpecbosLogic::getInstance()->GetMeasurementResults();
@@ -125,6 +125,6 @@ void SpecbosWidgets::on_btnCalibrate_clicked()
 	ui.label_Y->setText(QString::number(m_measurementResults->fY, 'f', 3));
 }
 
-SpecbosWidgets::~SpecbosWidgets()
+MLSpecbosWidgets::~MLSpecbosWidgets()
 {}
 
