@@ -72,11 +72,11 @@
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <Link>
-      <AdditionalLibraryDirectories>$(SolutionDir)src\extlib\recipeLib\$(Configuration);$(SolutionDir)src\extlib\JETI_SDK\Win64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>behaviortree_cpp_v3.lib;ObjectManager.lib;jeti_core64.lib;jeti_radio_ex64.lib;jeti_radio64.lib;jeti_spectro_ex64.lib;jeti_spectro64.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SolutionDir)src\extlib\recipeLib\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>behaviortree_cpp_v3.lib;ObjectManager.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <ClCompile>
-      <AdditionalIncludeDirectories>$(SolutionDir)src\extlib\mlcolorimeter\include;$(SolutionDir)src\plugins\PrjCommon\service;$(SolutionDir)src\plugins\PrjCommon;$(SolutionDir)src\plugins\Core;$(SolutionDir)src\extlib\json4moderncpp;$(SolutionDir)src\plugins\OrientalMotor;$(SolutionDir)src\plugins\pluginsystem;$(SolutionDir)src\extlib\serial;$(SolutionDir)src\extlib\recipeLib\include\ObjectManager;$(SolutionDir)src\extlib\JETI_SDK\Include;$(SolutionDir)src\extlib\opencv4.5.1\build\include;$(SolutionDir)src\extlib\recipeLib\include\behaviortree_cpp_v3\BehaviorTree.CPP\include;.;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)src\extlib\mlcolorimeter\include;$(SolutionDir)src\plugins\PrjCommon\service;$(SolutionDir)src\plugins\PrjCommon;$(SolutionDir)src\plugins\Core;$(SolutionDir)src\extlib\json4moderncpp;$(SolutionDir)src\plugins\OrientalMotor;$(SolutionDir)src\plugins\pluginsystem;$(SolutionDir)src\extlib\serial;$(SolutionDir)src\extlib\recipeLib\include\ObjectManager;$(SolutionDir)src\extlib\opencv4.5.1\build\include;$(SolutionDir)src\extlib\recipeLib\include\behaviortree_cpp_v3\BehaviorTree.CPP\include;.;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <PostBuildEvent>

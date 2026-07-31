@@ -42,7 +42,7 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="QtSettings">
     <QtInstall>msvc2019_64</QtInstall>
-    <QtModules>core;gui;widgets</QtModules>
+    <QtModules>core;gui;widgets;concurrent</QtModules>
     <QtBuildConfig>release</QtBuildConfig>
   </PropertyGroup>
   <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
@@ -64,6 +64,9 @@
     <IntDir>$(ProjectDir)obj\$(Platform)\$(Configuration)\</IntDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutDir>$(ProjectDir)bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)obj\$(Platform)\$(Configuration)\</IntDir>
+    <LinkIncremental>true</LinkIncremental>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
@@ -75,7 +78,36 @@
       <AdditionalDependencies>ObjectManager.lib;behaviortree_cpp_v3.lib;jeti_core64.lib;jeti_radio_ex64.lib;jeti_radio64.lib;jeti_spectro_ex64.lib;jeti_spectro64.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
-      <Command>xcopy /y "$(TargetPath)" "$(SolutionDir)bin\$(Platform)\$(Configuration)\plugins\registerRecipe\"</Command>
+      <Command>xcopy /y "$(TargetPath)" "$(SolutionDir)bin\$(Platform)\$(Configuration)\plugins\registerRecipe\"
+xcopy /y "$(SolutionDir)src\plugins\pluginsystem\bin\x64\Debug\pluginsystem.dll" "$(SolutionDir)bin\$(Platform)\$(Configuration)\plugins\"
+xcopy /y "$(SolutionDir)src\plugins\CameraViewer\bin\x64\Debug\CameraViewer.dll" "$(SolutionDir)bin\$(Platform)\$(Configuration)\plugins\"
+xcopy /y "$(SolutionDir)src\extlib\JETI_SDK\Win64\jeti_core64.dll" "$(SolutionDir)bin\$(Platform)\$(Configuration)\plugins\"
+xcopy /y "$(SolutionDir)src\extlib\JETI_SDK\Win64\jeti_radio_ex64.dll" "$(SolutionDir)bin\$(Platform)\$(Configuration)\plugins\"
+xcopy /y "$(SolutionDir)src\extlib\JETI_SDK\Win64\jeti_radio64.dll" "$(SolutionDir)bin\$(Platform)\$(Configuration)\plugins\"
+xcopy /y "$(SolutionDir)src\extlib\JETI_SDK\Win64\jeti_spectro_ex64.dll" "$(SolutionDir)bin\$(Platform)\$(Configuration)\plugins\"
+xcopy /y "$(SolutionDir)src\extlib\JETI_SDK\Win64\jeti_spectro64.dll" "$(SolutionDir)bin\$(Platform)\$(Configuration)\plugins\"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>$(SolutionDir)src\extlib\mlcolorimeter\include;$(SolutionDir)src\plugins\Core;$(SolutionDir)src\extlib\JETI_SDK\Include;$(SolutionDir)src\extlib\recipeLib\include\behaviortree_cpp_v3\BehaviorTree.CPP\include;$(SolutionDir)src\extlib\recipeLib\include\ObjectManager;$(SolutionDir)src\plugins\pluginsystem</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>$(SolutionDir)src\extlib\recipeLib\$(Configuration);$(SolutionDir)src\extlib\JETI_SDK\Win64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>ObjectManager.lib;behaviortree_cpp_v3.lib;jeti_core64.lib;jeti_radio_ex64.lib;jeti_radio64.lib;jeti_spectro_ex64.lib;jeti_spectro64.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy /y "$(TargetPath)" "$(SolutionDir)bin\$(Platform)\$(Configuration)\plugins\registerRecipe\"
+xcopy /y "$(TargetPath)" "$(SolutionDir)bin\$(Platform)\$(Configuration)\plugins\"
+xcopy /y "$(SolutionDir)src\plugins\pluginsystem\bin\x64\Release\pluginsystem.dll" "$(SolutionDir)bin\$(Platform)\$(Configuration)\plugins\"
+xcopy /y "$(SolutionDir)src\plugins\CameraViewer\bin\x64\Release\CameraViewer.dll" "$(SolutionDir)bin\$(Platform)\$(Configuration)\plugins\"
+xcopy /y "$(SolutionDir)src\extlib\JETI_SDK\Win64\jeti_core64.dll" "$(SolutionDir)bin\$(Platform)\$(Configuration)\plugins\"
+xcopy /y "$(SolutionDir)src\extlib\JETI_SDK\Win64\jeti_radio_ex64.dll" "$(SolutionDir)bin\$(Platform)\$(Configuration)\plugins\"
+xcopy /y "$(SolutionDir)src\extlib\JETI_SDK\Win64\jeti_radio64.dll" "$(SolutionDir)bin\$(Platform)\$(Configuration)\plugins\"
+xcopy /y "$(SolutionDir)src\extlib\JETI_SDK\Win64\jeti_spectro_ex64.dll" "$(SolutionDir)bin\$(Platform)\$(Configuration)\plugins\"
+xcopy /y "$(SolutionDir)src\extlib\JETI_SDK\Win64\jeti_spectro64.dll" "$(SolutionDir)bin\$(Platform)\$(Configuration)\plugins\"
+</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
@@ -94,7 +126,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
     <ClCompile>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
-      <PreprocessorDefinitions>MLSPECBOS_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>MLSPECBOS_LIB;BT_PLUGIN_EXPORT;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
       <ConformanceMode>true</ConformanceMode>
