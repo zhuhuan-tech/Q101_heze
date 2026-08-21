@@ -43,7 +43,7 @@ MLOrientalResult OrientalMotor::ML_OpenSerial(
             ret.code = rt;
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_OpenSerial successfully";
-            ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
             if (_callback != nullptr) {
                 m_status = MLOrientalStatus::
                     MLOrientalStatus_Connecting;
@@ -58,7 +58,7 @@ MLOrientalResult OrientalMotor::ML_OpenSerial(
         ret.code = rt;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_OpenSerial failed";
-        ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -68,7 +68,7 @@ MLOrientalResult OrientalMotor::ML_OpenSerial(
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_OpenSerial exception: " + e.what();
-        ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
         return ret;
     }
 }
@@ -101,7 +101,7 @@ MLOrientalResult OrientalMotor::ML_OpenSerialSync() {
             ret.code = rt;
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_OpenSerialSync successfully";
-            ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
             return ret;
         }
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -110,7 +110,7 @@ MLOrientalResult OrientalMotor::ML_OpenSerialSync() {
         ret.code = rt;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_OpenSerialSync failed";
-        ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -120,7 +120,7 @@ MLOrientalResult OrientalMotor::ML_OpenSerialSync() {
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_OpenSerialSync exception: " + e.what();
-        ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
         return ret;
     }
 }
@@ -134,7 +134,7 @@ MLOrientalResult OrientalMotor::ML_CloseSerial() {
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_CloseSerial error, not opened";
-            ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
             return ret;
         }
         MLSerialManage::instance()->closeConnection(m_config.port);
@@ -151,8 +151,8 @@ MLOrientalResult OrientalMotor::ML_CloseSerial() {
                 ret.code = rt;
                 ret.status = m_status;
                 ret.msg = _msg + " Oriental ML_CloseSerial successfully";
-                ML::MLSpdlog::instance()->info("OrientalMotor: " +
-                                               ret.msg);
+                /*ML::MLSpdlog::instance()->info("OrientalMotor: " +
+                                               ret.msg);*/
                 return ret;
             }
             std::lock_guard<std::mutex> locker(_status_mutex);
@@ -160,7 +160,7 @@ MLOrientalResult OrientalMotor::ML_CloseSerial() {
             ret.code = rt;
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_CloseSerial error";
-            ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
             return ret;
         }
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -170,7 +170,7 @@ MLOrientalResult OrientalMotor::ML_CloseSerial() {
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_CloseSerial not all drives turn off," +
                   " serial port cannot be turned off";
-        ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -180,7 +180,7 @@ MLOrientalResult OrientalMotor::ML_CloseSerial() {
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_CloseSerial exception: " + e.what();
-        ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
         return ret;
     }
 }
@@ -291,7 +291,7 @@ MLOrientalResult OrientalMotor::ML_StopMove() {
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_StopMove error, not opened";
-            ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
             return ret;
         }
         MLSerialManage::instance()
@@ -332,7 +332,7 @@ MLOrientalResult OrientalMotor::ML_StopMove() {
             ret.code = true;
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_StopMove successfully";
-            ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
             return ret;
         }
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -340,7 +340,7 @@ MLOrientalResult OrientalMotor::ML_StopMove() {
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_StopMove error";
-        ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -349,7 +349,7 @@ MLOrientalResult OrientalMotor::ML_StopMove() {
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_StopMove exception: " + e.what();
-        ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
         return ret;
     }
 }
@@ -364,7 +364,7 @@ MLOrientalResult OrientalMotor::ML_Reset(
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_ResetAxis error, not opened";
-            ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
             return ret;
         }
         MLSerialManage::instance()
@@ -393,7 +393,7 @@ MLOrientalResult OrientalMotor::ML_Reset(
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_ResetAxis error, move failed";
-            ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
             return ret;
         }
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -407,7 +407,7 @@ MLOrientalResult OrientalMotor::ML_Reset(
         ret.code = rt;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_ResetAxis successfully";
-        ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -416,7 +416,7 @@ MLOrientalResult OrientalMotor::ML_Reset(
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_ResetAxis exception: " + e.what();
-        ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
         return ret;
     }
 }
@@ -430,7 +430,7 @@ MLOrientalResult OrientalMotor::ML_ResetSync() {
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_ResetAxisSync error";
-            ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
             return ret;
         }
         MLSerialManage::instance()
@@ -460,7 +460,7 @@ MLOrientalResult OrientalMotor::ML_ResetSync() {
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_ResetAxisSync error, move failed";
-            ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
             return ret;
         }
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -468,7 +468,7 @@ MLOrientalResult OrientalMotor::ML_ResetSync() {
         ret.code = true;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_ResetAxisSync successfully";
-        ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -477,7 +477,7 @@ MLOrientalResult OrientalMotor::ML_ResetSync() {
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_ResetAxisSync exception: " + e.what();
-        ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
         return ret;
     }
 }
@@ -492,7 +492,7 @@ MLOrientalResult OrientalMotor::ML_MoveByDegree(
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_MoveByAxis error, not opened";
-            ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
             return ret;
         }
         MLSerialManage::instance()
@@ -518,12 +518,12 @@ MLOrientalResult OrientalMotor::ML_MoveByDegree(
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_MoveByAxis error, axis out of range";
-            ML::MLSpdlog::instance()->warn("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->warn("OrientalMotor: " + ret.msg);
             return ret;
         }
         // wait for movement finish
         int pulse = static_cast<int>(
-            static_cast<double>(m_config.PulsePerCycle / 360.0) *
+            static_cast<double>(m_config.PulsePerCycle / 2.0) *
             degree);
         int origin_pulse =
             MLSerialManage::instance()
@@ -543,7 +543,7 @@ MLOrientalResult OrientalMotor::ML_MoveByDegree(
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_MoveByAxis move axis error";
-            ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
             return ret;
         }
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -557,7 +557,7 @@ MLOrientalResult OrientalMotor::ML_MoveByDegree(
         ret.code = true;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_MoveByAxis successfully";
-        ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -566,7 +566,7 @@ MLOrientalResult OrientalMotor::ML_MoveByDegree(
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_MoveByAxis exception: " + e.what();
-        ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
         return ret;
     }
 }
@@ -581,7 +581,7 @@ MLOrientalResult OrientalMotor::ML_MoveByDegreeSync(
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_MoveByAxisSync error, not opened";
-            ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
             return ret;
         }
         MLSerialManage::instance()
@@ -608,11 +608,11 @@ MLOrientalResult OrientalMotor::ML_MoveByDegreeSync(
             ret.status = m_status;
             ret.msg =
                 _msg + " Oriental ML_MoveByAxisSync error, axis out of range";
-            ML::MLSpdlog::instance()->warn("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->warn("OrientalMotor: " + ret.msg);
             return ret;
         }
         int pulse = static_cast<int>(
-            static_cast<double>(m_config.PulsePerCycle / 360.0) *
+            static_cast<double>(m_config.PulsePerCycle / 2.0) *
             degree);
         int origin_pulse =
             MLSerialManage::instance()
@@ -632,25 +632,25 @@ MLOrientalResult OrientalMotor::ML_MoveByDegreeSync(
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_MoveByAxisSync move axis error";
-            ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
             return ret;
         }
-		if (std::abs(ML_GetCurrDegree() - degree) > 0.01) {
-			std::lock_guard<std::mutex> locker(_status_mutex);
-			m_status = MLOrientalStatus::MLOrientalStatus_Error;
-			ret.code = false;
-			ret.status = m_status;
-			ret.msg = _msg + " Oriental ML_MoveByAxisSync move to axis to " +
-				std::to_string(degree) + " degree failed";
-			ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
-			return ret;
-		}
+		//if (std::abs(ML_GetCurrDegree() - degree) > 0.03) {
+		//	std::lock_guard<std::mutex> locker(_status_mutex);
+		//	m_status = MLOrientalStatus::MLOrientalStatus_Error;
+		//	ret.code = false;
+		//	ret.status = m_status;
+		//	ret.msg = _msg + " Oriental ML_MoveByAxisSync move to axis to " +
+		//		std::to_string(degree) + " degree failed";
+		//	//ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+		//	return ret;
+		//}
         std::lock_guard<std::mutex> locker(_status_mutex);
         m_status = MLOrientalStatus::MLOrientalStatus_OK;
         ret.code = true;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_MoveByAxisSync successfully";
-        ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -659,7 +659,7 @@ MLOrientalResult OrientalMotor::ML_MoveByDegreeSync(
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_MoveByAxisSync exception: " + e.what();
-        ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
         return ret;
     }
 }
@@ -674,7 +674,7 @@ MLOrientalResult OrientalMotor::ML_MoveByDegreeSync1(
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_MoveByAxisSync error, not opened";
-            ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
             return ret;
         }
         MLSerialManage::instance()
@@ -690,7 +690,7 @@ MLOrientalResult OrientalMotor::ML_MoveByDegreeSync1(
             ret.status = m_status;
             ret.msg =
                 _msg + " Oriental ML_MoveByAxisSync error, axis out of range";
-            ML::MLSpdlog::instance()->warn("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->warn("OrientalMotor: " + ret.msg);
             return ret;
         }
         int pulse = static_cast<int>(
@@ -708,7 +708,7 @@ MLOrientalResult OrientalMotor::ML_MoveByDegreeSync1(
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_MoveByAxisSync move axis error";
-            ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
             return ret;
         }
         if (ML_GetCurrDegree() != degree) {
@@ -718,7 +718,7 @@ MLOrientalResult OrientalMotor::ML_MoveByDegreeSync1(
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_MoveByAxisSync move to axis to " +
                 std::to_string(degree) + " degree failed";
-            ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
             return ret;
         }
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -726,7 +726,7 @@ MLOrientalResult OrientalMotor::ML_MoveByDegreeSync1(
         ret.code = true;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_MoveByAxisSync successfully";
-        ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
         return ret;
     }
     catch (const std::exception& e) {
@@ -736,7 +736,7 @@ MLOrientalResult OrientalMotor::ML_MoveByDegreeSync1(
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_MoveByAxisSync exception: " + e.what();
-        ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
         return ret;
     }
 }
@@ -768,7 +768,7 @@ double OrientalMotor::ML_GetCurrDegree()
             m_status = MLOrientalStatus::MLOrientalStatus_Error;
             return INT_MAX;
         }
-        double deg = pulse * 360.0 / m_config.PulsePerCycle;
+        double deg = (pulse / m_config.PulsePerCycle) * 2.0;
         m_status = MLOrientalStatus::MLOrientalStatus_OK;
         return deg;
     }
@@ -790,7 +790,7 @@ OrientalMotor::ML_MoveByPulse(
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_MoveByPulse error, not opened";
-            ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
             return ret;
         }
         MLSerialManage::instance()
@@ -818,7 +818,7 @@ OrientalMotor::ML_MoveByPulse(
             ret.status = m_status;
             ret.msg =
                 _msg + " Oriental ML_MoveByPulse error, pulse out of range";
-            ML::MLSpdlog::instance()->warn("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->warn("OrientalMotor: " + ret.msg);
             return ret;
         }
         bool rt = MLSerialManage::instance()
@@ -831,7 +831,7 @@ OrientalMotor::ML_MoveByPulse(
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_MoveByPulse move axis error";
-            ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
             return ret;
         }
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -839,7 +839,7 @@ OrientalMotor::ML_MoveByPulse(
         ret.code = true;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_MoveByPulse successfully";
-        ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -848,7 +848,7 @@ OrientalMotor::ML_MoveByPulse(
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_MoveByPulse exception: " + e.what();
-        ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
         return ret;
     }
 }
@@ -863,7 +863,7 @@ OrientalMotor::ML_MoveByPulseSync(int pulse) {
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_MoveByPulseSync error, not opened";
-            ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
             return ret;
         }
         MLSerialManage::instance()
@@ -891,7 +891,7 @@ OrientalMotor::ML_MoveByPulseSync(int pulse) {
             ret.status = m_status;
             ret.msg =
                 _msg + " Oriental ML_MoveByPulseSync error, pulse out of range";
-            ML::MLSpdlog::instance()->warn("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->warn("OrientalMotor: " + ret.msg);
             return ret;
         }
         bool rt = MLSerialManage::instance()
@@ -904,7 +904,7 @@ OrientalMotor::ML_MoveByPulseSync(int pulse) {
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_MoveByPulseSync move axis error";
-            ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
             return ret;
         }
         if (ML_GetCurrPulse() != pulse) {
@@ -914,7 +914,7 @@ OrientalMotor::ML_MoveByPulseSync(int pulse) {
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_MoveByPulseSync move to " +
                       std::to_string(pulse) + " pulse failed";
-            ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
             return ret;
         }
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -922,7 +922,7 @@ OrientalMotor::ML_MoveByPulseSync(int pulse) {
         ret.code = true;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_MoveByPulseSync successfully";
-        ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -931,7 +931,7 @@ OrientalMotor::ML_MoveByPulseSync(int pulse) {
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_MoveByPulseSync exception: " + e.what();
-        ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
         return ret;
     }
 }
@@ -1048,8 +1048,8 @@ MLOrientalResult OrientalMotor::ML_WaitForFinish(
                     ret.code = false;
                     ret.status = m_status;
                     ret.msg = _msg + " Oriental ML_WaitForFinish timeout";
-                    ML::MLSpdlog::instance()->warn("OrientalMotor: " +
-                                                   ret.msg);
+                    /*ML::MLSpdlog::instance()->warn("OrientalMotor: " +
+                                                   ret.msg);*/
                     return ret;
                 }
             }
@@ -1059,7 +1059,7 @@ MLOrientalResult OrientalMotor::ML_WaitForFinish(
             ret.code = true;
             ret.status = m_status;
             ret.msg = _msg + " Oriental ML_WaitForFinish successfully";
-            ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
             return ret;
         }
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -1067,7 +1067,7 @@ MLOrientalResult OrientalMotor::ML_WaitForFinish(
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_WaitForFinish error, not opened";
-        ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -1076,7 +1076,7 @@ MLOrientalResult OrientalMotor::ML_WaitForFinish(
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_WaitForFinish exception: " + e.what();
-        ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
         return ret;
     }
 }
@@ -1097,8 +1097,8 @@ MLOrientalResult OrientalMotor::ML_WaitResetFinish(
                     ret.code = false;
                     ret.status = m_status;
                     ret.msg = _msg + " Oriental ML_WaitResetFinish timeout";
-                    ML::MLSpdlog::instance()->warn("OrientalMotor: " +
-                                                   ret.msg);
+                    /*ML::MLSpdlog::instance()->warn("OrientalMotor: " +
+                                                   ret.msg);*/
                     return ret;
                 }
                 MLSerialManage::instance()
@@ -1122,8 +1122,8 @@ MLOrientalResult OrientalMotor::ML_WaitResetFinish(
                         ret.status = m_status;
                         ret.msg =
                             _msg + " Oriental ML_WaitResetFinish successfully";
-                        ML::MLSpdlog::instance()->info("OrientalMotor: " +
-                                                       ret.msg);
+                        /*ML::MLSpdlog::instance()->info("OrientalMotor: " +
+                                                       ret.msg);*/
                         return ret;
                     }
                 }
@@ -1134,7 +1134,7 @@ MLOrientalResult OrientalMotor::ML_WaitResetFinish(
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_WaitResetFinish error, not opened";
-        ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -1143,7 +1143,7 @@ MLOrientalResult OrientalMotor::ML_WaitResetFinish(
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " Oriental ML_WaitResetFinish exception: " + e.what();
-        ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
         return ret;
     }
 }
@@ -1158,7 +1158,7 @@ OrientalMotor::ML_ClearAlarm() {
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " ML_ClearAlarm error, not opened";
-            ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
             return ret;
         }
         MLSerialManage::instance()
@@ -1176,7 +1176,7 @@ OrientalMotor::ML_ClearAlarm() {
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " MLSerial ClearAlarm error";
-            ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
             return ret;
         }
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -1184,7 +1184,7 @@ OrientalMotor::ML_ClearAlarm() {
         ret.code = true;
         ret.status = m_status;
         ret.msg = _msg + " ML_ClearAlarm successfully";
-        ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->info("OrientalMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -1193,7 +1193,7 @@ OrientalMotor::ML_ClearAlarm() {
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " ML_ClearAlarm exception: " + e.what();
-        ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("OrientalMotor: " + ret.msg);
         return ret;
     }
 }

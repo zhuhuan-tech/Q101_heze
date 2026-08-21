@@ -47,7 +47,7 @@ void MLSpecbosWidgets::on_btn_connect_clicked()
 {
 	if (!isOpen)
 	{
-		MLSpecbosLogic::getInstance()->Init("E:\\project\\MLSpecbos\\jeticonfig.ini");
+		MLSpecbosLogic::getInstance()->Init("D:\\jeticonfig.ini");
 		std::string COM_str = ui.lineEdit_COM->text().toStdString();
 		if (MLSpecbosLogic::getInstance()->Open("COM" + COM_str))
 		{

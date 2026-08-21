@@ -6,7 +6,7 @@
       "Name": "BD3E X Axis",
       "Protocol": "modbus/serial",
       "MotorType": "BD3E",
-      "Port": "COM3",
+      "Port": "COM9",
       "Station": 1,
       "SerialInfo": {
         "BaudRate": 115200,

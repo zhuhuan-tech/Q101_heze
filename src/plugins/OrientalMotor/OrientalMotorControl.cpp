@@ -1,4 +1,4 @@
-#include "OrientalMotorControl.h"
+﻿#include "OrientalMotorControl.h"
 #include "MLSpdlog.h"
 
 OrientalMotorControl* OrientalMotorControl::m_instance = nullptr;
@@ -30,10 +30,12 @@ void OrientalMotorControl::Init()
 		Zmin = configMap[2].Min;
 		Zmax = configMap[2].Max;
 	}
-	for (auto it = configMap.begin(); it != configMap.end(); ++it) {
+	for (auto it = configMap.rbegin(); it != configMap.rend(); ++it)
+	{
 		MLSerialManage::instance()->createMLSerial(it->second.port);
 		OrientalMotor* motor = new OrientalMotor(it->second);
 		m_MotorMap.insert(std::make_pair(it->first, motor));
+		break;  // 只执行最后一个
 	}
 }
 

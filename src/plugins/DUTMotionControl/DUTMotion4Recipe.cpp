@@ -129,7 +129,7 @@ NodeStatus DUTMotion4Recipe::OM_Degree_Async(BT::TreeNode& node)
 NodeStatus DUTMotion4Recipe::OM_Degree_Sync(BT::TreeNode& node)
 {
 	QString module = getNodeValueByName(node, "module");
-	QString degree = getNodeValueByName(node, "degree");
+	QString target_Degree = getNodeValueByName(node, "degree");
 
 	int nType = OrientalAxle::DX;
 	if (module == "X")
@@ -140,7 +140,8 @@ NodeStatus DUTMotion4Recipe::OM_Degree_Sync(BT::TreeNode& node)
 		nType = OrientalAxle::DZ;
 
 	OrientalMotorControl* motorControl = OrientalMotorControl::getInstance();
-	Result res = motorControl->MoveByDegreeSync(nType, degree.toDouble());
+
+	Result res = motorControl->MoveByDegreeSync(nType, target_Degree.toDouble());
 	if (!res.success)
 	{
 		QString message = QString("Recipe [ OrientalMotor : OM_Degree_Sync ] run error, %1").arg(QString::fromStdString(res.errorMsg));
@@ -172,6 +173,34 @@ NodeStatus DUTMotion4Recipe::OM_Degree_Abs_Async(BT::TreeNode& node)
 	if (!res.success)
 	{
 		QString message = QString("Recipe [ OrientalMotor : OM_Degree_Async ] run error, %1").arg(QString::fromStdString(res.errorMsg));
+		LoggingWrapper::instance()->error(message);
+		return BT::NodeStatus::FAILURE;
+	}
+	return BT::NodeStatus::SUCCESS;
+}
+
+NodeStatus DUTMotion4Recipe::OM_Degree_Abs_Sync(BT::TreeNode& node)
+{
+	QString module = getNodeValueByName(node, "module");
+	QString target_Degree = getNodeValueByName(node, "degree");
+
+	int nType = OrientalAxle::DX;
+	if (module == "X")
+		nType = OrientalAxle::DX;
+	else if (module == "Y")
+		nType = OrientalAxle::DY;
+	else if (module == "Z")
+		nType = OrientalAxle::DZ;
+
+	OrientalMotorControl* motorControl = OrientalMotorControl::getInstance();
+
+	double cur_Degree = OrientalMotorControl::getInstance()->GetPosition(nType);
+	double degree = target_Degree.toDouble() - cur_Degree;
+
+	Result res = motorControl->MoveByDegreeSync(nType, degree);
+	if (!res.success)
+	{
+		QString message = QString("Recipe [ OrientalMotor : OM_Degree_Abs_Sync ] run error, %1").arg(QString::fromStdString(res.errorMsg));
 		LoggingWrapper::instance()->error(message);
 		return BT::NodeStatus::FAILURE;
 	}

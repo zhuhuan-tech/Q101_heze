@@ -8,7 +8,7 @@ BD3ESerialManage* BD3ESerialManage::m_instance = nullptr;
 std::mutex BD3ESerialManage::m_bd3e_mutex;
 
 BD3ESerialManage::BD3ESerialManage() {
-    ML::MLSpdlog::instance()->info("BD3ESerialManage: create instance");
+    //ML::MLSpdlog::instance()->info("BD3ESerialManage: create instance");
 }
 
 BD3ESerialManage* BD3ESerialManage::instance() {

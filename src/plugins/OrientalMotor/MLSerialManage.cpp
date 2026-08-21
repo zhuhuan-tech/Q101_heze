@@ -9,7 +9,7 @@ std::mutex m_mutex;
 
 
 MLSerialManage::MLSerialManage() {
-    ML::MLSpdlog::instance()->info("MLSerialManage: create instance");
+    //ML::MLSpdlog::instance()->info("MLSerialManage: create instance");
 }
 
 MLSerialManage* MLSerialManage::instance() {

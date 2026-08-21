@@ -6,8 +6,8 @@
 			"Name": "Tilt",
 			"Protocol": "modbus/serial",
 			"MotorType": "Oriental/AZ",
-			"Port": "COM21",
-			"Station": 7,
+			"Port": "COM8",
+			"Station": 1,
 			"SerialInfo": {
 				"BaudRate": 115200,
 				"ByteSize": 8,
@@ -24,7 +24,7 @@
 			},
 			"Init_Index": 0,
 			"Move_Index": 1,
-			"PulsePerCycle":304225,
+			"PulsePerCycle":1000,
 			"Min": -360,
 			"Max": 360
 		},
@@ -34,8 +34,8 @@
 			"Name": "Cant",
 			"Protocol": "modbus/serial",
 			"MotorType": "Oriental/AZ",
-			"Port": "COM21",
-			"Station": 6,
+			"Port": "COM8",
+			"Station": 1,
 			"SerialInfo": {
 				"BaudRate": 115200,
 				"ByteSize": 8,
@@ -52,7 +52,7 @@
 			},
 			"Init_Index": 0,
 			"Move_Index": 1,
-			"PulsePerCycle": 360000,
+			"PulsePerCycle": 1000,
 			"Min": -360,
 			"Max": 360
 		},
@@ -62,8 +62,8 @@
 			"Name": "Rotation",
 			"Protocol": "modbus/serial",
 			"MotorType": "Oriental/AZ",
-			"Port": "COM21",
-			"Station": 5,
+			"Port": "COM8",
+			"Station": 1,
 			"SerialInfo": {
 				"BaudRate": 115200,
 				"ByteSize": 8,
@@ -80,7 +80,7 @@
 			},
 			"Init_Index": 0,
 			"Move_Index": 1,
-			"PulsePerCycle": 180000,
+			"PulsePerCycle": 1000,
 			"Min": -360,
 			"Max": 360
 		}

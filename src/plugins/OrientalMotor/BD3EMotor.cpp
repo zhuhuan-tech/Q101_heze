@@ -31,7 +31,7 @@ MLBD3EResult BD3EMotor::ML_OpenSerial(
             ret.code = rt;
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_OpenSerial successfully";
-            ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
             if (cb != nullptr) {
                 m_status = MLBD3EStatus::MLBD3EStatus_Connecting;
                 ret.status = m_status;
@@ -45,7 +45,7 @@ MLBD3EResult BD3EMotor::ML_OpenSerial(
         ret.code = rt;
         ret.status = m_status;
         ret.msg = _msg + " BD3EMotor ML_OpenSerial failed";
-        ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -54,7 +54,7 @@ MLBD3EResult BD3EMotor::ML_OpenSerial(
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " BD3EMotor ML_OpenSerial exception: " + e.what();
-        ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
         return ret;
     }
 }
@@ -76,7 +76,7 @@ MLBD3EResult BD3EMotor::ML_OpenSerialSync() {
             ret.code = rt;
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_OpenSerialSync successfully";
-            ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
             //电机使能
             BD3ESerialManage::instance()
                 ->getBD3ESerial(m_config.port)
@@ -89,7 +89,7 @@ MLBD3EResult BD3EMotor::ML_OpenSerialSync() {
         ret.code = rt;
         ret.status = m_status;
         ret.msg = _msg + " BD3EMotor ML_OpenSerialSync failed";
-        ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -98,7 +98,7 @@ MLBD3EResult BD3EMotor::ML_OpenSerialSync() {
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " BD3EMotor ML_OpenSerialSync exception: " + e.what();
-        ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
         return ret;
     }
 }
@@ -112,7 +112,7 @@ MLBD3EResult BD3EMotor::ML_CloseSerial() {
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_CloseSerial error, not opened";
-            ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
             return ret;
         }
         //电机去使能
@@ -133,7 +133,7 @@ MLBD3EResult BD3EMotor::ML_CloseSerial() {
                 ret.code = rt;
                 ret.status = m_status;
                 ret.msg = _msg + " BD3EMotor ML_CloseSerial successfully";
-                ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
+                //ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
                 return ret;
             }
             std::lock_guard<std::mutex> locker(_status_mutex);
@@ -141,7 +141,7 @@ MLBD3EResult BD3EMotor::ML_CloseSerial() {
             ret.code = rt;
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_CloseSerial error";
-            ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
             return ret;
         }
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -152,7 +152,7 @@ MLBD3EResult BD3EMotor::ML_CloseSerial() {
         ret.msg = _msg +
                   " BD3EMotor ML_CloseSerial not all drives off, "
                   "serial port cannot be turned off";
-        ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -161,7 +161,7 @@ MLBD3EResult BD3EMotor::ML_CloseSerial() {
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " BD3EMotor ML_CloseSerial exception: " + e.what();
-        ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
         return ret;
     }
 }
@@ -241,7 +241,7 @@ MLBD3EResult BD3EMotor::ML_StopMove() {
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_StopMove error, not opened";
-            ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
             return ret;
         }
         bool rt = BD3ESerialManage::instance()
@@ -253,7 +253,7 @@ MLBD3EResult BD3EMotor::ML_StopMove() {
             ret.code = true;
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_StopMove successfully";
-            ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
             return ret;
         }
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -261,7 +261,7 @@ MLBD3EResult BD3EMotor::ML_StopMove() {
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " BD3EMotor ML_StopMove error";
-        ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -269,7 +269,7 @@ MLBD3EResult BD3EMotor::ML_StopMove() {
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " BD3EMotor ML_StopMove exception: " + e.what();
-        ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
         return ret;
     }
 }
@@ -283,7 +283,7 @@ MLBD3EResult BD3EMotor::ML_ClearAlarm() {
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_ClearAlarm error, not opened";
-            ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
             return ret;
         }
         bool rt = BD3ESerialManage::instance()
@@ -295,7 +295,7 @@ MLBD3EResult BD3EMotor::ML_ClearAlarm() {
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_ClearAlarm error";
-            ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
             return ret;
         }
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -303,7 +303,7 @@ MLBD3EResult BD3EMotor::ML_ClearAlarm() {
         ret.code = true;
         ret.status = m_status;
         ret.msg = _msg + " BD3EMotor ML_ClearAlarm successfully";
-        ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -311,7 +311,7 @@ MLBD3EResult BD3EMotor::ML_ClearAlarm() {
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " BD3EMotor ML_ClearAlarm exception: " + e.what();
-        ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
         return ret;
     }
 }
@@ -349,7 +349,7 @@ MLBD3EResult BD3EMotor::ML_ServoOn() {
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_ServoOn error, not opened";
-            ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
             return ret;
         }
         bool rt = BD3ESerialManage::instance()
@@ -361,7 +361,7 @@ MLBD3EResult BD3EMotor::ML_ServoOn() {
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_ServoOn failed";
-            ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
             return ret;
         }
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -369,7 +369,7 @@ MLBD3EResult BD3EMotor::ML_ServoOn() {
         ret.code = true;
         ret.status = m_status;
         ret.msg = _msg + " BD3EMotor ML_ServoOn successfully";
-        ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -377,7 +377,7 @@ MLBD3EResult BD3EMotor::ML_ServoOn() {
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " BD3EMotor ML_ServoOn exception: " + e.what();
-        ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
         return ret;
     }
 }
@@ -391,7 +391,7 @@ MLBD3EResult BD3EMotor::ML_ServoOff() {
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_ServoOff error, not opened";
-            ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
             return ret;
         }
         bool rt = BD3ESerialManage::instance()
@@ -403,7 +403,7 @@ MLBD3EResult BD3EMotor::ML_ServoOff() {
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_ServoOff failed";
-            ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
             return ret;
         }
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -411,7 +411,7 @@ MLBD3EResult BD3EMotor::ML_ServoOff() {
         ret.code = true;
         ret.status = m_status;
         ret.msg = _msg + " BD3EMotor ML_ServoOff successfully";
-        ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -419,7 +419,7 @@ MLBD3EResult BD3EMotor::ML_ServoOff() {
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " BD3EMotor ML_ServoOff exception: " + e.what();
-        ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
         return ret;
     }
 }
@@ -433,7 +433,7 @@ MLBD3EResult BD3EMotor::ML_SetSpeed(int rpm) {
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_SetSpeed error, not opened";
-            ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
             return ret;
         }
         if (ML_IsAlarm()) {
@@ -442,7 +442,7 @@ MLBD3EResult BD3EMotor::ML_SetSpeed(int rpm) {
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_SetSpeed alarm";
-            ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
             return ret;
         }
         bool rt = BD3ESerialManage::instance()
@@ -454,7 +454,7 @@ MLBD3EResult BD3EMotor::ML_SetSpeed(int rpm) {
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_SetSpeed error, set speed failed";
-            ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
             return ret;
         }
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -462,7 +462,7 @@ MLBD3EResult BD3EMotor::ML_SetSpeed(int rpm) {
         ret.code = true;
         ret.status = m_status;
         ret.msg = _msg + " BD3EMotor ML_SetSpeed successfully";
-        ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -470,7 +470,7 @@ MLBD3EResult BD3EMotor::ML_SetSpeed(int rpm) {
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " BD3EMotor ML_SetSpeed exception: " + e.what();
-        ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
         return ret;
     }
 }
@@ -485,7 +485,7 @@ MLBD3EResult BD3EMotor::ML_MoveByDegree(
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_MoveByDegree error, not opened";
-            ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
             return ret;
         }
         if (ML_IsAlarm()) {
@@ -494,7 +494,7 @@ MLBD3EResult BD3EMotor::ML_MoveByDegree(
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_MoveByDegree alarm";
-            ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
             return ret;
         }
         if (degree > m_config.Max || degree < m_config.Min) {
@@ -504,7 +504,7 @@ MLBD3EResult BD3EMotor::ML_MoveByDegree(
             ret.status = m_status;
             ret.msg = _msg +
                       " BD3EMotor ML_MoveByDegree error, degree out of range";
-            ML::MLSpdlog::instance()->warn("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->warn("BD3EMotor: " + ret.msg);
             return ret;
         }
         int targetPulse = static_cast<int>(
@@ -518,7 +518,7 @@ MLBD3EResult BD3EMotor::ML_MoveByDegree(
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_MoveByDegree move failed";
-            ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
             return ret;
         }
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -530,7 +530,7 @@ MLBD3EResult BD3EMotor::ML_MoveByDegree(
         ret.code = true;
         ret.status = m_status;
         ret.msg = _msg + " BD3EMotor ML_MoveByDegree successfully";
-        ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -538,7 +538,7 @@ MLBD3EResult BD3EMotor::ML_MoveByDegree(
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " BD3EMotor ML_MoveByDegree exception: " + e.what();
-        ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
         return ret;
     }
 }
@@ -552,7 +552,7 @@ MLBD3EResult BD3EMotor::ML_MoveByDegreeSync(double degree) {
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_MoveByDegreeSync error, not opened";
-            ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
             return ret;
         }
         if (ML_IsAlarm()) {
@@ -561,7 +561,7 @@ MLBD3EResult BD3EMotor::ML_MoveByDegreeSync(double degree) {
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_MoveByDegreeSync alarm";
-            ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
             return ret;
         }
         if (degree > m_config.Max || degree < m_config.Min) {
@@ -571,10 +571,10 @@ MLBD3EResult BD3EMotor::ML_MoveByDegreeSync(double degree) {
             ret.status = m_status;
             ret.msg = _msg +
                       " BD3EMotor ML_MoveByDegreeSync error, degree out of range";
-            ML::MLSpdlog::instance()->warn("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->warn("BD3EMotor: " + ret.msg);
             return ret;
         }
-        int targetPulse = static_cast<int>(static_cast<double>(m_config.PulsePerCycle) / 360.0 * degree);
+        int targetPulse = static_cast<int>(static_cast<double>(m_config.PulsePerCycle) / 1.89 * degree);
         targetPulse += m_config.ZeroPulse;
 
         //int speed = m_config.MoveSpeed;
@@ -587,7 +587,7 @@ MLBD3EResult BD3EMotor::ML_MoveByDegreeSync(double degree) {
             ret.code = false;
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_MoveByDegreeSync move failed";
-            ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
             return ret;
         }
         int timeout = 30000;
@@ -604,7 +604,7 @@ MLBD3EResult BD3EMotor::ML_MoveByDegreeSync(double degree) {
                 ret.code = false;
                 ret.status = m_status;
                 ret.msg = _msg + " BD3EMotor ML_MoveByDegreeSync alarm";
-                ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+                //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
                 return ret;
             }
             int speedVal = BD3ESerialManage::instance()
@@ -620,7 +620,7 @@ MLBD3EResult BD3EMotor::ML_MoveByDegreeSync(double degree) {
                 ret.status = m_status;
                 ret.msg = _msg +
                           " BD3EMotor ML_MoveByDegreeSync speed read error";
-                ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+                //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
                 return ret;
             }
             if (speedVal == 0) {
@@ -635,7 +635,7 @@ MLBD3EResult BD3EMotor::ML_MoveByDegreeSync(double degree) {
                 ret.code = false;
                 ret.status = m_status;
                 ret.msg = _msg + " BD3EMotor ML_MoveByDegreeSync timeout";
-                ML::MLSpdlog::instance()->warn("BD3EMotor: " + ret.msg);
+                //ML::MLSpdlog::instance()->warn("BD3EMotor: " + ret.msg);
                 return ret;
             }
         }
@@ -647,7 +647,7 @@ MLBD3EResult BD3EMotor::ML_MoveByDegreeSync(double degree) {
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_MoveByDegreeSync move to " +
                       std::to_string(degree) + " degree failed";
-            ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
             return ret;
         }
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -655,7 +655,7 @@ MLBD3EResult BD3EMotor::ML_MoveByDegreeSync(double degree) {
         ret.code = true;
         ret.status = m_status;
         ret.msg = _msg + " BD3EMotor ML_MoveByDegreeSync successfully";
-        ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -663,7 +663,7 @@ MLBD3EResult BD3EMotor::ML_MoveByDegreeSync(double degree) {
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " BD3EMotor ML_MoveByDegreeSync exception: " + e.what();
-        ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
         return ret;
     }
 }
@@ -837,7 +837,7 @@ double BD3EMotor::ML_GetCurrDegree() {
             m_status = MLBD3EStatus::MLBD3EStatus_Error;
             return static_cast<double>(INT_MAX);
         }
-        double deg = pulse * 360.0 / m_config.PulsePerCycle;
+        double deg = pulse * 1.89 / m_config.PulsePerCycle;
         std::lock_guard<std::mutex> locker(_status_mutex);
         m_status = MLBD3EStatus::MLBD3EStatus_OK;
         return deg;
@@ -867,7 +867,7 @@ MLBD3EResult BD3EMotor::ML_WaitForFinish(int timeout) {
                     ret.code = false;
                     ret.status = m_status;
                     ret.msg = _msg + " BD3EMotor ML_WaitForFinish timeout";
-                    ML::MLSpdlog::instance()->warn("BD3EMotor: " + ret.msg);
+                    //ML::MLSpdlog::instance()->warn("BD3EMotor: " + ret.msg);
                     return ret;
                 }
             }
@@ -876,7 +876,7 @@ MLBD3EResult BD3EMotor::ML_WaitForFinish(int timeout) {
             ret.code = true;
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_WaitForFinish successfully";
-            ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
+            //ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
             return ret;
         }
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -884,7 +884,7 @@ MLBD3EResult BD3EMotor::ML_WaitForFinish(int timeout) {
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " BD3EMotor ML_WaitForFinish error, not opened";
-        ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
         return ret;
     } catch (const std::exception& e) {
         std::lock_guard<std::mutex> locker(_status_mutex);
@@ -892,7 +892,7 @@ MLBD3EResult BD3EMotor::ML_WaitForFinish(int timeout) {
         ret.code = false;
         ret.status = m_status;
         ret.msg = _msg + " BD3EMotor ML_WaitForFinish exception: " + e.what();
-        ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
+        //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
         return ret;
     }
 }

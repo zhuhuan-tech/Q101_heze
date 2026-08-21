@@ -72,7 +72,8 @@ namespace Specbos {
 				return obj->MLSpecbos_Measurement(node);
 			},
 			{
-				BT::InputPort<std::string>("postion", "int, e.g. 4"),
+				BT::InputPort<std::string>("OrientalPostion", "int, e.g. 4"),
+				BT::InputPort<std::string>("BD3EPostion", "int, e.g. 4"),
 				BT::InputPort<std::string>("path", "E:\project\MLSpecbos")
 			});
 

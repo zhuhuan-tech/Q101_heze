@@ -10,7 +10,7 @@ MLSerial::MLSerial() {
     m_Serial = new serial::Serial();
     m_MLIOCommand = CORE::MLIOCommand();
     m_totalIdx = 8;
-    ML::MLSpdlog::instance()->info("MLSerial: create instance");
+    //ML::MLSpdlog::instance()->info("MLSerial: create instance");
 }
 
 MLSerial::~MLSerial() {
@@ -35,7 +35,7 @@ void MLSerial::InitSerialPort(CORE::MLSerialInfo serial_info) {
     m_Serial->setParity(parity);
     m_Serial->setStopbits(stopbit);
     m_Serial->setFlowcontrol(flowcontrol);
-    ML::MLSpdlog::instance()->info("MLSerial: initialize serial port");
+    //ML::MLSpdlog::instance()->info("MLSerial: initialize serial port");
 }
 
 void MLSerial::SetMLIOCommand(CORE::MLIOCommand MLIOCommand) {
@@ -49,19 +49,19 @@ bool MLSerial::Open(std::string port) {
         }
         m_Serial->setPort(port);
         if (m_Serial->isOpen()) {
-            ML::MLSpdlog::instance()->info("MLSerial: port " + port +
-                                           " is already opened");
+            /*ML::MLSpdlog::instance()->info("MLSerial: port " + port +
+                                           " is already opened");*/
             return true;
         }
         m_Serial->open();
         if (m_Serial->isOpen()) {
-            ML::MLSpdlog::instance()->info("MLSerial: open serial");
+            //ML::MLSpdlog::instance()->info("MLSerial: open serial");
             return true;
         }
-        ML::MLSpdlog::instance()->error("MLSerial: open serial failed");
+        //ML::MLSpdlog::instance()->error("MLSerial: open serial failed");
         return false;
     } catch (const std::exception) {
-        ML::MLSpdlog::instance()->error("MLSerial: open serial exception");
+        //ML::MLSpdlog::instance()->error("MLSerial: open serial exception");
         return false;
     }
 }
@@ -75,7 +75,7 @@ bool MLSerial::Close() {
         if (m_Serial->isOpen()) {
             return false;
         }
-        ML::MLSpdlog::instance()->info("MLSerial: close serial");
+        //ML::MLSpdlog::instance()->info("MLSerial: close serial");
         return true;
     }
     return false;
@@ -135,14 +135,14 @@ bool MLSerial::MoveByIndex(int SlaveId, int index) {
 
     bool ret = SendAndCheckCmd(writeData, readSize);
     if (ret) {
-        ML::MLSpdlog::instance()->info(
+        /*ML::MLSpdlog::instance()->info(
             "MLSerial: move to No." + std::to_string(index) +
-            " for slave station " + std::to_string(SlaveId));
+            " for slave station " + std::to_string(SlaveId));*/
         return true;
     }
-    ML::MLSpdlog::instance()->info(
+    /*ML::MLSpdlog::instance()->info(
         "MLSerial: move to No." + std::to_string(index) +
-        " failed for slave station " + std::to_string(SlaveId));
+        " failed for slave station " + std::to_string(SlaveId));*/
     return ret;
 }
 
@@ -218,12 +218,12 @@ bool MLSerial::Reset(int SlaveId) {
 
     bool ret = SendAndCheckCmd(writeData, readSize);
     if (ret) {
-        ML::MLSpdlog::instance()->info("MLSerial: reset for slave station " +
-                                       std::to_string(SlaveId));
+        /*ML::MLSpdlog::instance()->info("MLSerial: reset for slave station " +
+                                       std::to_string(SlaveId));*/
         return true;
     }
-    ML::MLSpdlog::instance()->info("MLSerial: reset failed for slave station " +
-                                   std::to_string(SlaveId));
+    /*ML::MLSpdlog::instance()->info("MLSerial: reset failed for slave station " +
+                                   std::to_string(SlaveId));*/
     return false;
 }
 
@@ -238,10 +238,10 @@ int MLSerial::GetCurrIndex(int SlaveId) {
     if (m_FilterPosList.count(SlaveId) == 0) {
         for (int i = 0; i < m_totalIdx; i++) {
             int filter_pos = GetIndexPosition(SlaveId, i);
-            ML::MLSpdlog::instance()->info(
+            /*ML::MLSpdlog::instance()->info(
                 "MLSerial: get No." + std::to_string(i) +
                 " pulse for slave station " + std::to_string(SlaveId) +
-                ", pulse = " + std::to_string(filter_pos));
+                ", pulse = " + std::to_string(filter_pos));*/
             if (filter_pos == INT_MAX) {
                 return INT_MAX;
             }
@@ -320,13 +320,13 @@ bool MLSerial::StopMove(int SlaveId) {
 
     bool ret = SendAndCheckCmd(writeData, readSize);
     if (ret) {
-        ML::MLSpdlog::instance()->info(
-            "MLSerial: stop move for slave station " + std::to_string(SlaveId));
+        /*ML::MLSpdlog::instance()->info(
+            "MLSerial: stop move for slave station " + std::to_string(SlaveId));*/
         return true;
     }
-    ML::MLSpdlog::instance()->info(
+    /*ML::MLSpdlog::instance()->info(
         "MLSerial: stop move failed for slave station " +
-        std::to_string(SlaveId));
+        std::to_string(SlaveId));*/
     return false;
 }
 
@@ -380,14 +380,14 @@ bool MLSerial::ClearAlarm(int SlaveId) {
         if (alarm_code != 0x33) {
             ret = SendAndCheckCmd(writeData, readSize);
             if (ret) {
-                ML::MLSpdlog::instance()->info(
+                /*ML::MLSpdlog::instance()->info(
                     "MLSerial: clear alarm for slave station " +
-                    std::to_string(SlaveId));
+                    std::to_string(SlaveId));*/
                 return true;
             }
-            ML::MLSpdlog::instance()->info(
+            /*ML::MLSpdlog::instance()->info(
                 "MLSerial: clear alarm failed for slave station " +
-                std::to_string(SlaveId));
+                std::to_string(SlaveId));*/
             return false;
         }
     }
@@ -425,9 +425,9 @@ int MLSerial::ReadAlarmCode(int SlaveId) {
         int alarm_code =
             (((uint32_t)readBuffer[3] << 24) | ((uint32_t)readBuffer[4] << 16) |
              ((uint16_t)readBuffer[5] << 8) | readBuffer[6]);
-        ML::MLSpdlog::instance()->info(
+        /*ML::MLSpdlog::instance()->info(
             "MLSerial: read alarm code for slave station " +
-            std::to_string(SlaveId) + ", code = " + std::to_string(alarm_code));
+            std::to_string(SlaveId) + ", code = " + std::to_string(alarm_code));*/
         return alarm_code;
     }
     return INT_MAX;
@@ -449,9 +449,9 @@ int MLSerial::GetCurrPosition(int SlaveId) {
         uint32_t pos =
             (((uint32_t)readBuffer[3] << 24) | ((uint32_t)readBuffer[4] << 16) |
              ((uint16_t)readBuffer[5] << 8) | readBuffer[6]);
-        ML::MLSpdlog::instance()->info(
+        /*ML::MLSpdlog::instance()->info(
             "MLSerial: get current pulse for slave station " +
-            std::to_string(SlaveId) + ", pulse = " + std::to_string(pos));
+            std::to_string(SlaveId) + ", pulse = " + std::to_string(pos));*/
         return pos;
     }
     return INT_MAX;

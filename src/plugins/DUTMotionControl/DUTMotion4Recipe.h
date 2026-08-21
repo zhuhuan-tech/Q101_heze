@@ -23,6 +23,7 @@ namespace DUTMotion {
 		NodeStatus OM_Degree_Async(BT::TreeNode& node);
 		NodeStatus OM_Degree_Sync(BT::TreeNode& node);
 		NodeStatus OM_Degree_Abs_Async(BT::TreeNode& node);
+		NodeStatus OM_Degree_Abs_Sync(BT::TreeNode& node);
 		NodeStatus BD3EMotor_Open(BT::TreeNode& node);
 		NodeStatus BD3EMotor_Close(BT::TreeNode& node);
 		NodeStatus BD3EMotor_Degree_Async(BT::TreeNode& node);
@@ -86,6 +87,16 @@ namespace DUTMotion {
 			[=](BT::TreeNode& node)-> BT::NodeStatus
 			{
 				return obj->OM_Degree_Abs_Async(node);
+			},
+			{
+				BT::InputPort<std::string>("module", "string, e.g. X/Y/Z"),
+				BT::InputPort<std::string>("degree", "double")
+			});
+		factory.registerSimpleAction(
+			"OM_DutTilt_Abs_Sync",
+			[=](BT::TreeNode& node)-> BT::NodeStatus
+			{
+				return obj->OM_Degree_Abs_Sync(node);
 			},
 			{
 				BT::InputPort<std::string>("module", "string, e.g. X/Y/Z"),

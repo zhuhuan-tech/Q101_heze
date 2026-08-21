@@ -8,7 +8,7 @@
 
 BD3ESerial::BD3ESerial() {
     m_Serial = new serial::Serial();
-    ML::MLSpdlog::instance()->info("BD3ESerial: create instance");
+    //ML::MLSpdlog::instance()->info("BD3ESerial: create instance");
 }
 
 BD3ESerial::~BD3ESerial() {
@@ -34,7 +34,7 @@ void BD3ESerial::InitSerialPort(CORE::MLSerialInfo serial_info) {
     m_Serial->setParity(parity);
     m_Serial->setStopbits(stopbit);
     m_Serial->setFlowcontrol(flowcontrol);
-    ML::MLSpdlog::instance()->info("BD3ESerial: initialize serial port");
+    //ML::MLSpdlog::instance()->info("BD3ESerial: initialize serial port");
 }
 
 bool BD3ESerial::Open(std::string port) {
@@ -44,19 +44,19 @@ bool BD3ESerial::Open(std::string port) {
         }
         m_Serial->setPort(port);
         if (m_Serial->isOpen()) {
-            ML::MLSpdlog::instance()->info("BD3ESerial: port " + port +
-                                           " is already opened");
+            /*ML::MLSpdlog::instance()->info("BD3ESerial: port " + port +
+                                           " is already opened");*/
             return true;
         }
         m_Serial->open();
         if (m_Serial->isOpen()) {
-            ML::MLSpdlog::instance()->info("BD3ESerial: open serial");
+            //ML::MLSpdlog::instance()->info("BD3ESerial: open serial");
             return true;
         }
-        ML::MLSpdlog::instance()->error("BD3ESerial: open serial failed");
+        //ML::MLSpdlog::instance()->error("BD3ESerial: open serial failed");
         return false;
     } catch (const std::exception) {
-        ML::MLSpdlog::instance()->error("BD3ESerial: open serial exception");
+        //ML::MLSpdlog::instance()->error("BD3ESerial: open serial exception");
         return false;
     }
 }
@@ -70,7 +70,7 @@ bool BD3ESerial::Close() {
         if (m_Serial->isOpen()) {
             return false;
         }
-        ML::MLSpdlog::instance()->info("BD3ESerial: close serial");
+        //ML::MLSpdlog::instance()->info("BD3ESerial: close serial");
         return true;
     }
     return false;
@@ -101,9 +101,9 @@ int BD3ESerial::ReadAlarmCode(int SlaveId) {
     std::vector<uint8_t> readBuffer = SendAndReceive(writeData, sizeof(writeData), 7);
     if (!readBuffer.empty()) {
         int alarm_code = ((readBuffer[3] << 8) | readBuffer[4]);
-        ML::MLSpdlog::instance()->info(
+        /*ML::MLSpdlog::instance()->info(
             "BD3ESerial: read alarm code for slave station " +
-            std::to_string(SlaveId) + ", code = " + std::to_string(alarm_code));
+            std::to_string(SlaveId) + ", code = " + std::to_string(alarm_code));*/
         return alarm_code;
     }
     return INT_MAX;
@@ -134,43 +134,43 @@ bool BD3ESerial::CheckSerial(int SlaveId) {
 
 bool BD3ESerial::ServoOn(int SlaveId) {
     if (!WriteParam16(SlaveId, 0x6002, 1)) {
-        ML::MLSpdlog::instance()->error(
+        /*ML::MLSpdlog::instance()->error(
             "BD3ESerial: motor enable failed for slave " +
-            std::to_string(SlaveId));
+            std::to_string(SlaveId));*/
         return false;
     }
-    ML::MLSpdlog::instance()->info(
-        "BD3ESerial: servo on for slave " + std::to_string(SlaveId));
+    /*ML::MLSpdlog::instance()->info(
+        "BD3ESerial: servo on for slave " + std::to_string(SlaveId));*/
     return true;
 }
 
 bool BD3ESerial::ServoOff(int SlaveId) {
     if (!WriteParam16(SlaveId, 0x6002, 0)) {
-        ML::MLSpdlog::instance()->error(
+        /*ML::MLSpdlog::instance()->error(
             "BD3ESerial: motor disable failed for slave " +
-            std::to_string(SlaveId));
+            std::to_string(SlaveId));*/
         return false;
     }
-    ML::MLSpdlog::instance()->info(
-        "BD3ESerial: servo off for slave " + std::to_string(SlaveId));
+    /*ML::MLSpdlog::instance()->info(
+        "BD3ESerial: servo off for slave " + std::to_string(SlaveId));*/
     return true;
 }
 
 bool BD3ESerial::StopMove(int SlaveId) {
     if (!WriteParam16(SlaveId, 0x600E, 1)) {
-        ML::MLSpdlog::instance()->error(
+        /*ML::MLSpdlog::instance()->error(
             "BD3ESerial: stop move P6-00E=1 failed for slave " +
-            std::to_string(SlaveId));
+            std::to_string(SlaveId));*/
         return false;
     }
     if (!WriteParam16(SlaveId, 0x600E, 0)) {
-        ML::MLSpdlog::instance()->error(
+        /*ML::MLSpdlog::instance()->error(
             "BD3ESerial: stop move recovery P6-00E=0 failed for slave " +
-            std::to_string(SlaveId));
+            std::to_string(SlaveId));*/
         return false;
     }
-    ML::MLSpdlog::instance()->info(
-        "BD3ESerial: stop move for slave " + std::to_string(SlaveId));
+    /*ML::MLSpdlog::instance()->info(
+        "BD3ESerial: stop move for slave " + std::to_string(SlaveId));*/
     return true;
 }
 
@@ -183,14 +183,14 @@ bool BD3ESerial::ClearAlarm(int SlaveId) {
 
         bool ret = SendAndCheckCmd(writeData, 8);
         if (ret) {
-            ML::MLSpdlog::instance()->info(
+            /*ML::MLSpdlog::instance()->info(
                 "BD3ESerial: clear alarm for slave station " +
-                std::to_string(SlaveId));
+                std::to_string(SlaveId));*/
             return true;
         }
-        ML::MLSpdlog::instance()->error(
+        /*ML::MLSpdlog::instance()->error(
             "BD3ESerial: clear alarm failed for slave station " +
-            std::to_string(SlaveId));
+            std::to_string(SlaveId));*/
         return false;
     }
     return true;
@@ -205,9 +205,9 @@ int BD3ESerial::GetCurrPosition(int SlaveId) {
         uint32_t lowWord = (readBuffer[3] << 8) | readBuffer[4];
         uint32_t highWord = (readBuffer[5] << 8) | readBuffer[6];
         uint32_t pos = (highWord << 16) | lowWord;
-        ML::MLSpdlog::instance()->info(
+        /*ML::MLSpdlog::instance()->info(
             "BD3ESerial: get current position for slave station " +
-            std::to_string(SlaveId) + ", pos = " + std::to_string(pos));
+            std::to_string(SlaveId) + ", pos = " + std::to_string(pos));*/
         return static_cast<int>(pos);
     }
     return INT_MAX;
@@ -233,38 +233,38 @@ bool BD3ESerial::SetSpeed(int SlaveId, int rpm) {
 
     bool ret = SendAndCheckCmd(writeData, 8);
     if (ret) {
-        ML::MLSpdlog::instance()->info(
+        /*ML::MLSpdlog::instance()->info(
             "BD3ESerial: set speed " + std::to_string(rpm) +
-            " rpm for slave " + std::to_string(SlaveId));
+            " rpm for slave " + std::to_string(SlaveId));*/
     } else {
-        ML::MLSpdlog::instance()->error(
-            "BD3ESerial: set speed failed for slave " + std::to_string(SlaveId));
+        /*ML::MLSpdlog::instance()->error(
+            "BD3ESerial: set speed failed for slave " + std::to_string(SlaveId));*/
     }
     return ret;
 }
 
 bool BD3ESerial::MoveToTarget(int SlaveId, int targetPulse) {
     if (!WriteParam32(SlaveId, 0x5305, static_cast<uint32_t>(targetPulse))) {
-        ML::MLSpdlog::instance()->error(
+        /*ML::MLSpdlog::instance()->error(
             "BD3ESerial: MoveToTarget write P5-305 failed for slave " +
-            std::to_string(SlaveId));
+            std::to_string(SlaveId));*/
         return false;
     }
     if (!WriteParam16(SlaveId, 0x6004, 1)) {
-        ML::MLSpdlog::instance()->error(
+        /*ML::MLSpdlog::instance()->error(
             "BD3ESerial: MoveToTarget write P6-004=1 failed for slave " +
-            std::to_string(SlaveId));
+            std::to_string(SlaveId));*/
         return false;
     }
     if (!WriteParam16(SlaveId, 0x6004, 0)) {
-        ML::MLSpdlog::instance()->error(
+        /*ML::MLSpdlog::instance()->error(
             "BD3ESerial: MoveToTarget write P6-004=0 failed for slave " +
-            std::to_string(SlaveId));
+            std::to_string(SlaveId));*/
         return false;
     }
-    ML::MLSpdlog::instance()->info(
+    /*ML::MLSpdlog::instance()->info(
         "BD3ESerial: move to target " + std::to_string(targetPulse) +
-        " pulse for slave " + std::to_string(SlaveId));
+        " pulse for slave " + std::to_string(SlaveId));*/
     return true;
 }
 

@@ -1,6 +1,7 @@
-#include "MLSpecbosRecipe.h"
+ï»¿#include "MLSpecbosRecipe.h"
 #include "MLSpecbosLogic.h"
 #include "loggingwrapper.h"
+#include <QDir>
 #include <QFile>
 #include <QTextStream>
 #include <QFileInfo>
@@ -42,7 +43,7 @@ QString SpecbosRecipe::getNodeValueByName(BT::TreeNode& node, std::string name)
 NodeStatus SpecbosRecipe::MLSpecbos_Connect(BT::TreeNode& node)
 {
 	QString com = getNodeValueByName(node, "com");
-	MLSpecbosLogic::getInstance()->Init("E:\\project\\MLSpecbos\\jeticonfig.ini");
+	MLSpecbosLogic::getInstance()->Init("D:\\jeticonfig.ini");
 	if (!MLSpecbosLogic::getInstance()->Open("COM" + com.toStdString()))
 	{
 		QString message = QString("Recipe [ Specbos : Specbos Connect ] run error, open specbos failed");
@@ -114,11 +115,25 @@ NodeStatus SpecbosRecipe::MLSpecbos_LoadCalibration(BT::TreeNode& node)
 
 NodeStatus SpecbosRecipe::MLSpecbos_Measurement(BT::TreeNode& node)
 {
-	QString postion = getNodeValueByName(node, "postion");
+	QString OrientalPostion = getNodeValueByName(node, "OrientalPostion");
+	QString BD3EPostion = getNodeValueByName(node, "BD3EPostion");
 	QString path = getNodeValueByName(node, "path");
 
-	QString file_path = path + "\\" + "Wavelength" + ".csv";
-	QString file_path2 = path + "\\" + "Chrom" + ".csv";
+	// æ£€æŸ¥æ–‡ä»¶å¤¹æ˜¯å¦å­˜åœ¨ï¼Œä¸å­˜åœ¨åˆ™åˆ›å»º
+	QDir dir(path);
+	if (!dir.exists())
+	{
+		if (!dir.mkpath("."))
+		{
+			QString message = QString("Recipe [ Specbos : Specbos_Measurement ] run error, create directory failed: %1")
+				.arg(path);
+			LoggingWrapper::instance()->error(message);
+			return BT::NodeStatus::FAILURE;
+		}
+	}
+
+	QString file_path = path + "\\" + "Wavelength_" + OrientalPostion + ".csv";
+	QString file_path2 = path + "\\" + "Chrom_" + OrientalPostion + ".csv";
 	MLSpecbosLogic::getInstance()->TakeMeasurement();
 	MeasurementResults* res = MLSpecbosLogic::getInstance()->GetMeasurementResults();
 	MeasurementConfig config = MLSpecbosLogic::getInstance()->GetMeasurementConfig();
@@ -128,7 +143,7 @@ NodeStatus SpecbosRecipe::MLSpecbos_Measurement(BT::TreeNode& node)
 	QFile file2(file_path2);
 	QStringList lines2;
 
-	// ÎÄ¼ş´æÔÚ£¬¶ÁÈ¡Ô­Êı¾İ
+	// ÃÃ„Â¼Ã¾Â´Ã¦Ã”ÃšÂ£Â¬Â¶ÃÃˆÂ¡Ã”Â­ÃŠÃ½Â¾Ã
 	if (file.exists())
 	{
 		if (file.open(QIODevice::ReadOnly | QIODevice::Text))
@@ -158,11 +173,11 @@ NodeStatus SpecbosRecipe::MLSpecbos_Measurement(BT::TreeNode& node)
 		}
 	}
 
-	// µÚÒ»´Î´´½¨CSV
+	// ÂµÃšÃ’Â»Â´ÃÂ´Â´Â½Â¨CSV
 	if (lines.isEmpty())
 	{
 		QString header = "Wavelength/position";
-		header += "," + postion;
+		header += "," + BD3EPostion;
 		lines.append(header);
 		for (int i = config.dwBegin - 1; i < config.dwEnd; i++)
 		{
@@ -176,15 +191,15 @@ NodeStatus SpecbosRecipe::MLSpecbos_Measurement(BT::TreeNode& node)
 	}
 	else
 	{
-		// µ±Ç°ÒÑÓĞ¶àÉÙÁĞ
+		// ÂµÂ±Ã‡Â°Ã’Ã‘Ã“ÃÂ¶Ã Ã‰Ã™ÃÃ
 		QStringList header = lines[0].split(",");
 
 		int newColumn = header.size();
 
-		// Ôö¼Ó±íÍ·
-		lines[0] += "," + postion;
+		// Ã”Ã¶Â¼Ã“Â±Ã­ÃÂ·
+		lines[0] += "," + BD3EPostion;
 
-		// Ôö¼ÓÊı¾İÁĞ
+		// Ã”Ã¶Â¼Ã“ÃŠÃ½Â¾ÃÃÃ
 		int row = 1;
 		for (int i = config.dwBegin - 1; i < config.dwEnd; i++)
 		{
@@ -201,7 +216,7 @@ NodeStatus SpecbosRecipe::MLSpecbos_Measurement(BT::TreeNode& node)
 	if (lines2.isEmpty())
 	{
 		QString header = "Chrom/position";
-		header += "," + postion;
+		header += "," + BD3EPostion;
 		lines2.append(header);
 		lines2.append("chromx," + QString::number(res->fChromx, 'f', 3));
 		lines2.append("chromy," + QString::number(res->fChromy, 'f', 3));
@@ -209,22 +224,22 @@ NodeStatus SpecbosRecipe::MLSpecbos_Measurement(BT::TreeNode& node)
 	}
 	else
 	{
-		// µ±Ç°ÒÑÓĞ¶àÉÙÁĞ
+		// ÂµÂ±Ã‡Â°Ã’Ã‘Ã“ÃÂ¶Ã Ã‰Ã™ÃÃ
 		QStringList header = lines2[0].split(",");
 
 		int newColumn = header.size();
 
-		// Ôö¼Ó±íÍ·
-		lines2[0] += "," + postion;
+		// Ã”Ã¶Â¼Ã“Â±Ã­ÃÂ·
+		lines2[0] += "," + BD3EPostion;
 
-		// Ôö¼ÓÊı¾İÁĞ
+		// Ã”Ã¶Â¼Ã“ÃŠÃ½Â¾ÃÃÃ
 		lines2[1] += "," + QString::number(res->fChromx, 'f', 3);
 		lines2[2] += "," + QString::number(res->fChromy, 'f', 3);
 		lines2[3] += "," + QString::number(res->fY, 'f', 3);
 	}
 
 
-	// ÖØĞÂĞ´ÎÄ¼ş
+	// Ã–Ã˜ÃÃ‚ÃÂ´ÃÃ„Â¼Ã¾
 	if (file.open(QIODevice::WriteOnly | QIODevice::Text))
 	{
 		QTextStream out(&file);

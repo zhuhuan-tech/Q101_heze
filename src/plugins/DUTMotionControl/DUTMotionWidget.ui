@@ -57,6 +57,7 @@
          <widget class="QLabel" name="label_status">
           <property name="font">
            <font>
+            <weight>75</weight>
             <bold>true</bold>
            </font>
           </property>
@@ -97,6 +98,9 @@
            </item>
            <item>
             <widget class="QPushButton" name="tilt_refresh">
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
              <property name="text">
               <string>Refresh</string>
              </property>
@@ -105,7 +109,11 @@
           </layout>
          </item>
          <item row="0" column="1">
-          <widget class="QLineEdit" name="tiltline"/>
+          <widget class="QLineEdit" name="tiltline">
+           <property name="enabled">
+            <bool>false</bool>
+           </property>
+          </widget>
          </item>
          <item row="0" column="0">
           <widget class="QLabel" name="label_4">
@@ -124,6 +132,9 @@
           <layout class="QHBoxLayout" name="horizontalLayout_5">
            <item>
             <widget class="QPushButton" name="tilt_stop">
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
              <property name="text">
               <string>Stop</string>
              </property>
@@ -131,6 +142,9 @@
            </item>
            <item>
             <widget class="QPushButton" name="tilt_home">
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
              <property name="text">
               <string>Home</string>
              </property>
@@ -187,6 +201,9 @@
         </item>
         <item>
          <widget class="QPushButton" name="cant_refresh">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
           <property name="text">
            <string>Refresh</string>
           </property>
@@ -198,6 +215,9 @@
        <layout class="QHBoxLayout" name="horizontalLayout_4">
         <item>
          <widget class="QPushButton" name="cant_stop">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
           <property name="text">
            <string>Stop</string>
           </property>
@@ -205,6 +225,9 @@
         </item>
         <item>
          <widget class="QPushButton" name="cant_home">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
           <property name="text">
            <string>Home</string>
           </property>
@@ -213,7 +236,11 @@
        </layout>
       </item>
       <item row="0" column="1">
-       <widget class="QLineEdit" name="cantline"/>
+       <widget class="QLineEdit" name="cantline">
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+       </widget>
       </item>
      </layout>
     </widget>
