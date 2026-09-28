@@ -43,14 +43,33 @@ QString SpecbosRecipe::getNodeValueByName(BT::TreeNode& node, std::string name)
 NodeStatus SpecbosRecipe::MLSpecbos_Connect(BT::TreeNode& node)
 {
 	QString com = getNodeValueByName(node, "com");
-	MLSpecbosLogic::getInstance()->Init("D:\\jeticonfig.ini");
-	if (!MLSpecbosLogic::getInstance()->Open("COM" + com.toStdString()))
+	auto* logic = MLSpecbosLogic::getInstance();
+	const WORD port = static_cast<WORD>(com.toInt());
+
+	if (logic->Isopen())
 	{
-		QString message = QString("Recipe [ Specbos : Specbos Connect ] run error, open specbos failed");
-		LoggingWrapper::instance()->error(message);
-		return BT::NodeStatus::FAILURE;
+		if (logic->GetDeviceInfo().wPort == port)
+		{
+			LoggingWrapper::instance()->info(
+				"Recipe [ Specbos : Specbos Connect ] specbos already open, skip");
+			return BT::NodeStatus::SUCCESS;
+		}
+		if (!logic->Close())
+		{
+			LoggingWrapper::instance()->error(
+				"Recipe [ Specbos : Specbos Connect ] close specbos failed before reopen");
+			return BT::NodeStatus::FAILURE;
+		}
 	}
 
+	// 只在未打开时初始化
+	logic->Init("D:\\jeticonfig.ini");   
+	if (!logic->Open("COM" + com.toStdString()))
+	{
+		LoggingWrapper::instance()->error(
+			"Recipe [ Specbos : Specbos Connect ] open specbos failed");
+		return BT::NodeStatus::FAILURE;
+	}
 	return BT::NodeStatus::SUCCESS;
 }
 
