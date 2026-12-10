@@ -237,9 +237,9 @@ NodeStatus SpecbosRecipe::MLSpecbos_Measurement(BT::TreeNode& node)
 		QString header = "Chrom/position";
 		header += "," + BD3EPostion;
 		lines2.append(header);
-		lines2.append("chromx," + QString::number(res->fChromx, 'f', 3));
-		lines2.append("chromy," + QString::number(res->fChromy, 'f', 3));
-		lines2.append("Y," + QString::number(res->fY, 'f', 3));
+		lines2.append("chromx," + QString::number(res->fChromx, 'f', 6));
+		lines2.append("chromy," + QString::number(res->fChromy, 'f', 6));
+		lines2.append("Y," + QString::number(res->fY, 'f', 6));
 	}
 	else
 	{
@@ -252,9 +252,9 @@ NodeStatus SpecbosRecipe::MLSpecbos_Measurement(BT::TreeNode& node)
 		lines2[0] += "," + BD3EPostion;
 
 		// Ôö¼ÓÊý¾ÝÁÐ
-		lines2[1] += "," + QString::number(res->fChromx, 'f', 3);
-		lines2[2] += "," + QString::number(res->fChromy, 'f', 3);
-		lines2[3] += "," + QString::number(res->fY, 'f', 3);
+		lines2[1] += "," + QString::number(res->fChromx, 'f', 6);
+		lines2[2] += "," + QString::number(res->fChromy, 'f', 6);
+		lines2[3] += "," + QString::number(res->fY, 'f', 6);
 	}
 
 
