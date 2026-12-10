@@ -171,8 +171,7 @@ bool BD3EMotor::ML_IsOpen() {
         BD3ESerial* serial = BD3ESerialManage::instance()->getBD3ESerial(m_config.port);
         if (serial == nullptr)
             return false;
-        bool isOpen = serial->IsOpen() &&
-                      serial->CheckSerial(m_config.station) &&
+        bool isOpen = serial->IsOpen() &&                   
                       m_bIsOpen;
         return isOpen;
     } catch (const std::exception&) {
