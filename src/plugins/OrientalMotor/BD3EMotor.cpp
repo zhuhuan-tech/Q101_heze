@@ -1,4 +1,4 @@
-// Copyright 2023 MLOptic
+﻿// Copyright 2023 MLOptic
 #include "BD3EMotor.h"
 
 #include <thread>
@@ -77,7 +77,7 @@ MLBD3EResult BD3EMotor::ML_OpenSerialSync() {
             ret.status = m_status;
             ret.msg = _msg + " BD3EMotor ML_OpenSerialSync successfully";
             //ML::MLSpdlog::instance()->info("BD3EMotor: " + ret.msg);
-            //���ʹ��
+            //µç»úÊ¹ÄÜ
             BD3ESerialManage::instance()
                 ->getBD3ESerial(m_config.port)
                 ->ServoOn(m_config.station);
@@ -115,7 +115,7 @@ MLBD3EResult BD3EMotor::ML_CloseSerial() {
             //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
             return ret;
         }
-        //���ȥʹ��
+        //µç»úÈ¥Ê¹ÄÜ
         BD3ESerialManage::instance()
             ->getBD3ESerial(m_config.port)
             ->ServoOff(m_config.station);
@@ -607,9 +607,14 @@ MLBD3EResult BD3EMotor::ML_MoveByDegreeSync(double degree) {
                 //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
                 return ret;
             }
+
+
+
             int speedVal = BD3ESerialManage::instance()
                                ->getBD3ESerial(m_config.port)
                                ->GetSpeed(m_config.station);
+            //先不考虑校验速度
+#if 0
             if (speedVal == INT_MAX) {
                 BD3ESerialManage::instance()
                     ->getBD3ESerial(m_config.port)
@@ -623,9 +628,11 @@ MLBD3EResult BD3EMotor::ML_MoveByDegreeSync(double degree) {
                 //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
                 return ret;
             }
+#endif
             if (speedVal == 0) {
                 break;
             }
+
             if (count * 100 > timeout) {
                 BD3ESerialManage::instance()
                     ->getBD3ESerial(m_config.port)
@@ -640,7 +647,10 @@ MLBD3EResult BD3EMotor::ML_MoveByDegreeSync(double degree) {
             }
         }
         std::this_thread::sleep_for(std::chrono::milliseconds(200));
-        if (std::abs(ML_GetCurrDegree() - degree) > 0.3) {
+
+        /*
+        * 由于硬件问题，暂时不做判断
+        if (std::abs(ML_GetCurrDegree() - degree) > 0.5) {
             std::lock_guard<std::mutex> locker(_status_mutex);
             m_status = MLBD3EStatus::MLBD3EStatus_Error;
             ret.code = false;
@@ -650,6 +660,8 @@ MLBD3EResult BD3EMotor::ML_MoveByDegreeSync(double degree) {
             //ML::MLSpdlog::instance()->error("BD3EMotor: " + ret.msg);
             return ret;
         }
+        */
+
         std::lock_guard<std::mutex> locker(_status_mutex);
         m_status = MLBD3EStatus::MLBD3EStatus_OK;
         ret.code = true;

@@ -17,8 +17,8 @@
       },
       "PulsePerCycle": 10000,
       "MoveSpeed": 100,
-      "Min": -360,
-      "Max": 360,
+      "Min": -40,
+      "Max": 40,
 	  "ZeroPulse": 0
     }
   }
